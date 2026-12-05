@@ -45,6 +45,30 @@
 | `portal-vedy` remote | требует починки remote; проект остаётся private demo |
 
 
+
+## Мобильные приложения
+
+| Приложение | Платформа | Что делает | Стек | Статус |
+|---|---|---|---|---|
+| **Nordicore Console Mobile** | iOS + Android | Capacitor-оболочка пульта: чат, завод, deep links (`com.nordicore.console`) | Capacitor, Swift, Kotlin, web `dist` | Private demo |
+| **Object Scan Lab** | iOS | iPhone LiDAR/ARKit-съёмка предмета → LAN-сервер → 3D/NeRF | Swift, ARKit, LiDAR, FastAPI | Private demo |
+| **Povilitel II** | Android | Обучающая игра об ИИ: сюжет, миссии, арена, TTS, parental controls | Kotlin/Java, Android SDK | Private demo |
+| **Family Safety RU** | iOS + Android | Референс семейной безопасности: Child/Parent, геозоны, офлайн-очередь | Swift (CoreLocation), Kotlin, PostgreSQL/Redis | Reference / private |
+| **Paint by Numbers** | Android | Картины по номерам на планшете: каталог из изображений, Compose UI | Kotlin, Jetpack Compose, Android | Private demo |
+| **Local Notebook** | Android | Локальный блокнот (`ru.nordicore.notebook`) | Kotlin, Android SDK | Demo / private |
+| **Local LLM Agent** | Android | Демо локального LLM-агента (`ru.nordicore.localagent`) | Kotlin, Android SDK, local LLM | Demo / private |
+| **Remote Expert** | Android + AR | AR-обходы и удалённая экспертиза для промплощадок | Kotlin, WebRTC/LiveKit, on-prem | **NDA** |
+
+### Мобильные фикстуры / не продукты
+
+| Что | Почему |
+|---|---|
+| `fixtures/iksar_glasses_companion` | фикстура companion-приложения для очков, не отдельный продукт |
+| `fixtures/android_dev/scaffold_template` | шаблон Android-контура |
+| `sandbox/android/DemoShop` | sandbox-демо, не портфолио-продукт |
+
+`Skyblades` — Roblox Place, играется с мобильных, но не нативное iOS/Android-приложение; поэтому в этой таблице не учитывается.
+
 ## Не включено (пока)
 
 | Что | Почему |
