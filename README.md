@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/nordekor-logo.jpg" width="88" alt="Nordekor"></p>
+<p align="center"><img src="assets/nordekor-logo.png" width="88" alt="Nordekor"></p>
 
 # Project Atlas
 
