@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/nordekor-logo.jpg" width="88" alt="Nordekor"></p>
+
 # Project Atlas
 
 Карта проектов: что сделано, на каком стеке, что можно показать публично,
