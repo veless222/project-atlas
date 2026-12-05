@@ -44,6 +44,17 @@
 | `fish-speech`, `predictive-maintenance-mcp` | upstream forks, не свои проекты |
 | `portal-vedy` remote | требует починки remote; проект остаётся private demo |
 
+
+## Не включено (пока)
+
+| Что | Почему |
+|---|---|
+| `agent-factory`, `openclaw`, `Чатбот`, `проекты ИИ` | нет README/однозначной идентификации проекта; не публикую как «свой» без подтверждения |
+| `backups`, `copilot-worktrees`, `vibro-bundle`, worktrees Nordicore | рабочие копии/бэкапы, не отдельные проекты |
+| `fish-speech`, `predictive-maintenance-mcp` | upstream forks, не свои проекты |
+
+Если что-то из этого — отдельный продукт, добавлю после подтверждения названия/статуса/NDA.
+
 ## Как читать
 
 - Публичные кейсы — [vibro-diagnostics-case](https://github.com/veless222/vibro-diagnostics-case), [nordicore-agent-case](https://github.com/veless222/nordicore-agent-case), [grok-deepseek-bridge](https://github.com/veless222/grok-deepseek-bridge).
