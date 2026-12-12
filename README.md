@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/nordekor-logo.png" width="88" alt="Nordekor"></p>
+<p align="center"><img src="assets/nordekor-logo.png" width="88" alt="Nordcore"></p>
 
 # Project Atlas
 
@@ -18,11 +18,11 @@
 |---|---|---|---|
 | Grok → DeepSeek bridge | ✅ код + 9 тестов + v1.0.0 | — | — |
 | Vibro diagnostics | ✅ sanitized case + PDF + demo | движок/код | данные клиентов |
-| Nordicore Agent | ✅ схема + capability map + case | UI/демо | код, клиенты, метрики |
+| NORDCORE Agent | ✅ схема + capability map + case | UI/демо | код, клиенты, метрики |
 | Language Lab | ✅ case + UI screenshots + PDF | демо/данные | код, веса, данные |
 | Profile / site / Atlas | ✅ | — | — |
-| Nordekor Mini App | ⚠️ публичный код + PII | — | — |
-| Nordicore main / Object Scan / Remote Expert | ❌ | ✅/по запросу | ✅ |
+| Nordcore Mini App | ⚠️ публичный код + PII | — | — |
+| Nordcore main / Object Scan / Remote Expert | ❌ | ✅/по запросу | ✅ |
 | Мобильные приложения | ❌ | ✅ | ✅ |
 
 ## Метрики: что можно
@@ -45,7 +45,7 @@
 
 | Проект | Что это | Стек | Статус | Ссылка |
 |---|---|---|---|---|
-| **Nordicore Agent** | industrial agent platform: тикеты, смены, job, human-gate, MCP, evidence | Python, FastAPI, React/TS, Node, PostgreSQL, Docker | NDA / private demo | [case](https://github.com/veless222/nordicore-agent-case) |
+| **NORDCORE Agent** | industrial agent platform: тикеты, смены, job, human-gate, MCP, evidence | Python, FastAPI, React/TS, Node, PostgreSQL, Docker | NDA / private demo | [case](https://github.com/veless222/nordicore-agent-case) |
 | **Vibro Diagnostics** | ISO 10816-3, детерминированные правила, evidence-first отчёты | Python, FastAPI, rules, RAG | **Public case** | [case](https://github.com/veless222/vibro-diagnostics-case) |
 | **Grok → DeepSeek** | issue → GitHub Actions → DeepSeek → тесты → PR | Python, GitHub Actions, DeepSeek | **Public code** | [repo](https://github.com/veless222/grok-deepseek-bridge) |
 | **Language Lab** | обучение агента русскому языку: два truth-domain, SFT/LoRA, IAA, витрина /lab/ | Python, SFT, LoRA/Qwen2.5-3B, IAA, web | **Public case (sanitized)** / private | [case](https://github.com/veless222/language-lab-case) |
@@ -75,7 +75,7 @@
 | Проект | Почему |
 |---|---|
 | Vibro Stack (v1–v4) | итерации вибродиагностики; вошли в **Vibro Diagnostics** |
-| Nordicore worktrees | рабочие копии одного репозитория, не продукты |
+| Nordcore worktrees | рабочие копии одного репозитория, не продукты |
 | `fish-speech`, `predictive-maintenance-mcp` | upstream forks, не свои проекты |
 | `portal-vedy` remote | требует починки remote; проект остаётся private demo |
 
@@ -85,7 +85,7 @@
 
 | Приложение | Платформа | Что делает | Стек | Статус |
 |---|---|---|---|---|
-| **Nordicore Console Mobile** | iOS + Android | Capacitor-оболочка пульта: чат, завод, deep links (`com.nordicore.console`) | Capacitor, Swift, Kotlin, web `dist` | Private demo |
+| **Nordcore Console Mobile** | iOS + Android | Capacitor-оболочка пульта: чат, завод, deep links (`com.nordicore.console`) | Capacitor, Swift, Kotlin, web `dist` | Private demo |
 | **Object Scan Lab** | iOS | iPhone LiDAR/ARKit-съёмка предмета → LAN-сервер → 3D/NeRF | Swift, ARKit, LiDAR, FastAPI | Private demo |
 | **Povilitel II** | Android | Обучающая игра об ИИ: сюжет, миссии, арена, TTS, parental controls | Kotlin/Java, Android SDK | Private demo |
 | **Family Safety RU** | iOS + Android | Референс семейной безопасности: Child/Parent, геозоны, офлайн-очередь | Swift (CoreLocation), Kotlin, PostgreSQL/Redis | Reference / private |
@@ -109,7 +109,7 @@
 | Что | Почему |
 |---|---|
 | `agent-factory`, `openclaw`, `Чатбот`, `проекты ИИ` | нет README/однозначной идентификации проекта; не публикую как «свой» без подтверждения |
-| `backups`, `copilot-worktrees`, `vibro-bundle`, worktrees Nordicore | рабочие копии/бэкапы, не отдельные проекты |
+| `backups`, `copilot-worktrees`, `vibro-bundle`, worktrees Nordcore | рабочие копии/бэкапы, не отдельные проекты |
 | `fish-speech`, `predictive-maintenance-mcp` | upstream forks, не свои проекты |
 
 Если что-то из этого — отдельный продукт, добавлю после подтверждения названия/статуса/NDA.
