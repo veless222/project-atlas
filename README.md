@@ -46,11 +46,13 @@
 | Проект | Что это | Стек | Статус | Ссылка |
 |---|---|---|---|---|
 | **NORDCORE Agent** | industrial agent platform: тикеты, смены, job, human-gate, MCP, evidence | Python, FastAPI, React/TS, Node, PostgreSQL, Docker | NDA / private demo | [case](https://github.com/veless222/nordicore-agent-case) |
-| **Vibro Diagnostics** | ISO 10816-3, детерминированные правила, evidence-first отчёты | Python, FastAPI, rules, RAG | **Public case** | [case](https://github.com/veless222/vibro-diagnostics-case) |
+| **Vibro Diagnostics** | ISO 10816-3, детерминированные правила, evidence-first отчёты | Python, FastAPI, rules, RAG | **Public case / private code** | [case](https://github.com/veless222/vibro-diagnostics-case) |
 | **Grok → DeepSeek** | issue → GitHub Actions → DeepSeek → тесты → PR | Python, GitHub Actions, DeepSeek | **Public code** | [repo](https://github.com/veless222/grok-deepseek-bridge) |
 | **Language Lab** | обучение агента русскому языку: два truth-domain, SFT/LoRA, IAA, витрина /lab/ | Python, SFT, LoRA/Qwen2.5-3B, IAA, web | **Public case (sanitized)** / private | [case](https://github.com/veless222/language-lab-case) |
 
 
+
+> **Vibro (16.12.2026):** phase4 (operator cockpit/review, P1) deployed on a private host; full source remains private. Public sanitized case: [vibro-diagnostics-case](https://github.com/veless222/vibro-diagnostics-case).
 
 > **«Коловрат»** — не отдельный проект, а символ в spatial-symbol системе Language Lab со статусом `modern_myth`; подробнее — в [Language Lab case](https://github.com/veless222/language-lab-case/blob/main/docs/kolovrat.md).
 
