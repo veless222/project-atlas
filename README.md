@@ -1,127 +1,81 @@
-<p align="center"><img src="assets/nordekor-logo.png" width="88" alt="Nordcore"></p>
+# NORDCORE Project Atlas
 
-# Project Atlas
+![public](docs/assets/badge-1.png) ![портфолио](docs/assets/badge-2.png) ![MIT](docs/assets/badge-3.png)
 
-Карта проектов: что сделано, на каком стеке, что можно показать публично,
-а что остаётся private/NDA. **Код закрытых проектов здесь не публикуется.**
+![NORDCORE Project Atlas — Карта открытых проектов и инженерных кейсов](docs/assets/cover.png)
 
+Как проверить вывод о вибрации, увидеть согласование отчёта или запустить тесты агента? Здесь собраны три публичных разбора и один проект с открытым кодом. Для каждого указано, что доступно читателю и где заканчивается пример.
 
-## Для кого
-
-- **CTO / техлид:** проверяемый агентный контур, tool loop, MCP, human-gate.
-- **Промышленный заказчик:** кейсы, ограничения, отсутствие autopilot/OT-write.
-- **HR:** 4 флагмана, стек и ссылки на живые кейсы.
+[Сайт NORDCORE](https://nordicore.ru/) · [Портфолио](https://nordicore.ru/portfolio/) · [Мобильные приложения](#мобильные-приложения)
 
 ## Публикационная матрица
 
-| Проект | Public | Private demo | NDA |
-|---|---|---|---|
-| Grok → DeepSeek bridge | ✅ код + 9 тестов + v1.0.0 | — | — |
-| Vibro diagnostics | ✅ sanitized case + PDF + demo | движок/код | данные клиентов |
-| NORDCORE Agent | ✅ схема + capability map + case | UI/демо | код, клиенты, метрики |
-| Language Lab | ✅ case + UI screenshots + PDF | демо/данные | код, веса, данные |
-| Profile / site / Atlas | ✅ | — | — |
-| Nordcore Mini App | ⚠️ публичный код + PII | — | — |
-| Nordcore main / Object Scan / Remote Expert | ❌ | ✅/по запросу | ✅ |
-| Мобильные приложения | ❌ | ✅ | ✅ |
+| Проект | Что можно проверить | Границы публикации |
+|---|---|---|
+| [NORDCORE Vibro](https://github.com/veless222/vibro-diagnostics-case) | Как инженер получает зону C и какие данные нужны для уточнения причины | Скриншоты на синтетических данных. Движок и полевые измерения закрыты |
+| [NORDCORE Agent](https://github.com/veless222/nordicore-agent-case) | Как мастер смены проверяет основания и разрешает публикацию отчёта | Концепты интерфейса. Исходники платформы и доступ к оборудованию закрыты |
+| [Language Lab](https://github.com/veless222/language-lab-case) | Как интерфейс различает норму русского языка и авторское толкование | Демостенд. Корпус, код обучения и веса закрыты |
+| [Grok → DeepSeek](https://github.com/veless222/grok-deepseek-bridge) | Как GitHub Actions обрабатывает задачу и проверяет предложенный патч | Открыты код, тесты и [релиз v1.0.0](https://github.com/veless222/grok-deepseek-bridge/releases/tag/v1.0.0). Для работы с моделью нужна отдельная настройка |
 
-## Метрики: что можно
+## Как устроена карта
 
-- Bridge: **9 tests**, release **v1.0.0**.
-- Language Lab: **504 SFT-строки**, **79 слов**, **34/34 архетипа**, triad Qwen2.5-3B, **~200 steps × 3**, eval **0.852** — только как внутренняя метрика.
-- Vibro: **RMS 3.8 мм/с**, **ISO-зона C**, пик **118 Гц** — только synthetic demo.
+```mermaid
+flowchart TD
+    A["Project Atlas"] --> B["Разобрать пример"]
+    A --> C["Проверить код"]
+    B --> V["Vibro · пороги и измерение"]
+    B --> N["Agent · согласование и журнал"]
+    B --> L["Language Lab · тип ответа и источник"]
+    C --> G["Grok → DeepSeek · тесты и патчи"]
+```
 
-**Нельзя:** ROI, экономия, uptime, число клиентов, имена клиентов, реальные данные, «древний канон» Коловрата, непроверенные проценты.
+Схема показывает маршруты чтения. Проекты можно изучать независимо друг от друга.
 
-## Легенда
+1. **Диагносту** — в [PDF Vibro](https://raw.githubusercontent.com/veless222/vibro-diagnostics-case/main/docs/case-study.pdf) сопоставьте таблицу на с. 5 с экраном на с. 7. В примере для жёсткой опоры группы G2 значение 3,80 мм/с лежит между 2,8 и 4,5 мм/с. Так получена зона C. Для проверки гармоник нужна частота вращения.
+2. **Руководителю смены** — на с. 5–7 [PDF Agent](https://raw.githubusercontent.com/veless222/nordicore-agent-case/main/docs/case-study.pdf) найдите запрос, решение мастера и запись в журнале. Проверьте, на каком этапе разрешена публикация.
+3. **Редактору** — в [материалах Language Lab](https://github.com/veless222/language-lab-case/blob/main/docs/screens/word.png) найдите метку `bukvitsa_interpretive`. В [карточке источника](https://github.com/veless222/language-lab-case/blob/main/docs/kolovrat.md) сравните категорию `modern_myth` и статус проверки `draft`.
+4. **Разработчику** — откройте [тесты моста](https://github.com/veless222/grok-deepseek-bridge/blob/main/tests/test_grok_deepseek_agent.py). По ним можно изучить ограничения на изменение файлов до настройки рабочего процесса GitHub Actions.
 
-- **Public case** — публичный sanitized-кейс/репозиторий.
-- **Private demo** — код/данные закрыты, демо и разбор по запросу.
-- **NDA** — только общее описание, детали под NDA.
-- **Folded** — вошло в другой проект, отдельно не показывается.
-- **Fork/Archive** — не считается своим проектом.
+## Быстрая проверка карты
 
-## Флагманы
+В корне полной копии этого репозитория выполните команду. Достаточно Python 3.
 
-| Проект | Что это | Стек | Статус | Ссылка |
-|---|---|---|---|---|
-| **NORDCORE Agent** | industrial agent platform: тикеты, смены, job, human-gate, MCP, evidence | Python, FastAPI, React/TS, Node, PostgreSQL, Docker | NDA / private demo | [case](https://github.com/veless222/nordicore-agent-case) |
-| **Vibro Diagnostics** | ISO 10816-3, детерминированные правила, evidence-first отчёты | Python, FastAPI, rules, RAG | **Public case / private code** | [case](https://github.com/veless222/vibro-diagnostics-case) |
-| **Grok → DeepSeek** | issue → GitHub Actions → DeepSeek → тесты → PR | Python, GitHub Actions, DeepSeek | **Public code** | [repo](https://github.com/veless222/grok-deepseek-bridge) |
-| **Language Lab** | обучение агента русскому языку: два truth-domain, SFT/LoRA, IAA, витрина /lab/ | Python, SFT, LoRA/Qwen2.5-3B, IAA, web | **Public case (sanitized)** / private | [case](https://github.com/veless222/language-lab-case) |
+```bash
+python3 - <<'PY'
+from pathlib import Path
+text = Path("README.md").read_text(encoding="utf-8")
+for project in ("nordicore-agent-case", "vibro-diagnostics-case", "language-lab-case", "grok-deepseek-bridge"):
+    if f"https://github.com/veless222/{project})" not in text:
+        raise SystemExit(f"Нет ссылки на {project}")
+print("Все четыре ссылки есть в README")
+PY
+```
 
+Проверка ищет адреса в тексте. Для проверки доступности откройте выбранный проект в браузере без авторизации. У кейсов должны открыться PDF и иллюстрации, у моста — исходный код и каталог тестов.
 
+## Другие проекты и прототипы
 
-> **Vibro (16.12.2026):** phase4 (operator cockpit/review, P1) deployed on a private host; full source remains private. Public sanitized case: [vibro-diagnostics-case](https://github.com/veless222/vibro-diagnostics-case).
+Здесь перечислены направления из портфолио. Для закрытых работ приведено только общее описание. Возможность показа материалов согласуется отдельно.
 
-> **«Коловрат»** — не отдельный проект, а символ в spatial-symbol системе Language Lab со статусом `modern_myth`; подробнее — в [Language Lab case](https://github.com/veless222/language-lab-case/blob/main/docs/kolovrat.md).
-
-## Продукты и лаборатории
-
-| Проект | Что это | Стек / ключевое | Статус |
-|---|---|---|---|
-| **Object Scan Lab** | iPhone LiDAR/ARKit → LAN-сервер → 3D/NeRF, QC и human-gate | Python, FastAPI, ARKit, NeRF/3D | Private demo |
-| **Diagnostic Gateway** | CAN/ELM/J2534 + OBD/UDS в одном шлюзе, HTTP/WebSocket | Python, FastAPI, WebSocket, SocketCAN | Private demo / open-source candidate |
-| **Skyblades** | Roblox Place: серверный полёт, 10 перьев, XP, учебный удар | Luau, Rojo, Roblox | Private demo |
-| **Povilitel II** | Android-игра об ИИ-грамотности: сюжет, миссии, арена, TTS, parental controls | Kotlin/Java, Android SDK | Private demo |
-| **BirdWatch** | распределённые биоакустика + видео: BirdNET, GPU, Hikvision, sandbox learning | Python, BirdNET, OpenCV, GPU | Private demo |
-| **EcoSystem / cam-vision** | RTSP → YOLO → события, Docker, Telegram, dashboard, метрики | Python, YOLO, Docker, Prometheus | Private demo |
-| **Portal Vedy** | детский мультсериал: сценарий → картинка → голос → сборка, QC | Python, ComfyUI, TTS, orchestration | Private demo |
-| **Opti-Repair** | industrial vision + equipment modules, canonical evidence, read-only bridge | Python, FastAPI, Node, MongoDB, ClickHouse | Private demo |
-| **DeepSeek Agent Pro** | AI-агент: планирование, файлы, веб, MCP (Git/Playwright), сессии | Python, DeepSeek API, MCP | Private demo |
-| **Video Pipeline** | сборка/выгрузка видео: YouTube/Rutube/VK, планировщик | Python, ffmpeg, API uploaders | Private demo / supporting |
-| **Remote Expert** | AR-платформа цифровых обходов и удалённой экспертизы для промплощадок | WebRTC/LiveKit, Android AR, on-prem | **NDA** |
-
-## Свернуто / не отдельные проекты
-
-| Проект | Почему |
+| Направление | Задачи и технологии |
 |---|---|
-| Vibro Stack (v1–v4) | итерации вибродиагностики; вошли в **Vibro Diagnostics** |
-| Nordcore worktrees | рабочие копии одного репозитория, не продукты |
-| `fish-speech`, `predictive-maintenance-mcp` | upstream forks, не свои проекты |
-| `portal-vedy` remote | требует починки remote; проект остаётся private demo |
-
-
+| Object Scan Lab | Съёмка объекта с LiDAR и ARKit, построение 3D-модели и контроль качества |
+| Diagnostic Gateway | Обмен диагностическими сообщениями CAN, OBD и UDS через общий интерфейс |
+| BirdWatch и EcoSystem | Анализ звука и видео, распознавание событий в потоках с камер |
+| Portal Vedy и Video Pipeline | Подготовка иллюстраций, озвучивание, сборка видео и контроль материалов |
+| DeepSeek Agent Pro | Планирование задач и работа с файлами и инструментами MCP |
+| Skyblades | Игровой прототип на Luau для Roblox |
 
 ## Мобильные приложения
 
-| Приложение | Платформа | Что делает | Стек | Статус |
-|---|---|---|---|---|
-| **Nordcore Console Mobile** | iOS + Android | Capacitor-оболочка пульта: чат, завод, deep links (`com.nordicore.console`) | Capacitor, Swift, Kotlin, web `dist` | Private demo |
-| **Object Scan Lab** | iOS | iPhone LiDAR/ARKit-съёмка предмета → LAN-сервер → 3D/NeRF | Swift, ARKit, LiDAR, FastAPI | Private demo |
-| **Povilitel II** | Android | Обучающая игра об ИИ: сюжет, миссии, арена, TTS, parental controls | Kotlin/Java, Android SDK | Private demo |
-| **Family Safety RU** | iOS + Android | Референс семейной безопасности: Child/Parent, геозоны, офлайн-очередь | Swift (CoreLocation), Kotlin, PostgreSQL/Redis | Reference / private |
-| **Paint by Numbers** | Android | Картины по номерам на планшете: каталог из изображений, Compose UI | Kotlin, Jetpack Compose, Android | Private demo |
-| **Local Notebook** | Android | Локальный блокнот (`ru.nordicore.notebook`) | Kotlin, Android SDK | Demo / private |
-| **Local LLM Agent** | Android | Демо локального LLM-агента (`ru.nordicore.localagent`) | Kotlin, Android SDK, local LLM | Demo / private |
-| **Remote Expert** | Android + AR | AR-обходы и удалённая экспертиза для промплощадок | Kotlin, WebRTC/LiveKit, on-prem | **NDA** |
+- **iOS и Android** — мобильная консоль на Capacitor и прототип семейной безопасности с геозонами.
+- **iOS** — съёмка объектов для Object Scan Lab.
+- **Android** — учебная игра Povilitel II, раскраска по номерам, локальный блокнот и демонстрация языковой модели.
 
-### Мобильные фикстуры / не продукты
+[Обзор мобильных проектов](https://nordicore.ru/portfolio/projects.html#mobile) · [Примеры экранов](https://nordicore.ru/portfolio/apps.html)
 
-| Что | Почему |
-|---|---|
-| `fixtures/iksar_glasses_companion` | фикстура companion-приложения для очков, не отдельный продукт |
-| `fixtures/android_dev/scaffold_template` | шаблон Android-контура |
-| `sandbox/android/DemoShop` | sandbox-демо, не портфолио-продукт |
+## Ограничения и лицензия
 
-`Skyblades` — Roblox Place, играется с мобильных, но не нативное iOS/Android-приложение; поэтому в этой таблице не учитывается.
+Варианты сборки, рабочие копии, шаблоны и сторонние форки отдельно в портфолио не учитываются. Исследовательские примеры и демонстрационные измерения не подтверждают результат на конкретном предприятии. В промышленных кейсах решение остаётся за человеком, команд оборудованию из этих материалов отправить нельзя.
 
-## Не включено (пока)
-
-| Что | Почему |
-|---|---|
-| `agent-factory`, `openclaw`, `Чатбот`, `проекты ИИ` | нет README/однозначной идентификации проекта; не публикую как «свой» без подтверждения |
-| `backups`, `copilot-worktrees`, `vibro-bundle`, worktrees Nordcore | рабочие копии/бэкапы, не отдельные проекты |
-| `fish-speech`, `predictive-maintenance-mcp` | upstream forks, не свои проекты |
-
-Если что-то из этого — отдельный продукт, добавлю после подтверждения названия/статуса/NDA.
-
-## Как читать
-
-- Публичные кейсы — [vibro-diagnostics-case](https://github.com/veless222/vibro-diagnostics-case), [nordicore-agent-case](https://github.com/veless222/nordicore-agent-case), [grok-deepseek-bridge](https://github.com/veless222/grok-deepseek-bridge).
-- Сайт: [veless222.github.io](https://veless222.github.io/)
-- Код закрытых проектов, клиентские данные и NDA-детали не публикуются.
-
-## Лицензия
-
-Текст: MIT. Названия/логотипы — правообладателям.
+У этого репозитория есть [лицензия MIT](LICENSE). Условия использования связанных материалов указаны в каждом проекте отдельно. По вопросам о карте — [профиль на GitHub](https://github.com/veless222).
