@@ -12,10 +12,10 @@
 
 | Проект | Что можно проверить | Границы публикации |
 |---|---|---|
-| [NORDCORE Vibro](https://github.com/veless222/vibro-diagnostics-case) | Как инженер получает зону C и какие данные нужны для уточнения причины | Скриншоты на синтетических данных. Движок и полевые измерения закрыты |
-| [NORDCORE Agent](https://github.com/veless222/nordicore-agent-case) | Как мастер смены проверяет основания и разрешает публикацию отчёта | Концепты интерфейса. Исходники платформы и доступ к оборудованию закрыты |
-| [Language Lab](https://github.com/veless222/language-lab-case) | Как интерфейс различает норму русского языка и авторское толкование | Демостенд. Корпус, код обучения и веса закрыты |
-| [Grok → DeepSeek](https://github.com/veless222/grok-deepseek-bridge) | Как GitHub Actions обрабатывает задачу и проверяет предложенный патч | Открыты код, тесты и [релиз v1.0.0](https://github.com/veless222/grok-deepseek-bridge/releases/tag/v1.0.0). Для работы с моделью нужна отдельная настройка |
+| [NORDCORE Vibro](https://github.com/nordicore/vibro-diagnostics-case) | Как инженер получает зону C и какие данные нужны для уточнения причины | Скриншоты на синтетических данных. Движок и полевые измерения закрыты |
+| [NORDCORE Agent](https://github.com/nordicore/nordicore-agent-case) | Как мастер смены проверяет основания и разрешает публикацию отчёта | Концепты интерфейса. Исходники платформы и доступ к оборудованию закрыты |
+| [Language Lab](https://github.com/nordicore/language-lab-case) | Как интерфейс различает норму русского языка и авторское толкование | Демостенд. Корпус, код обучения и веса закрыты |
+| [Grok → DeepSeek](https://github.com/nordicore/grok-deepseek-bridge) | Как GitHub Actions обрабатывает задачу и проверяет предложенный патч | Открыты код, тесты и [релиз v1.0.0](https://github.com/nordicore/grok-deepseek-bridge/releases/tag/v1.0.0). Для работы с моделью нужна отдельная настройка |
 
 ## Как устроена карта
 
@@ -31,10 +31,10 @@ flowchart TD
 
 Схема показывает маршруты чтения. Проекты можно изучать независимо друг от друга.
 
-1. **Диагносту** — в [PDF Vibro](https://raw.githubusercontent.com/veless222/vibro-diagnostics-case/main/docs/case-study.pdf) сопоставьте таблицу на с. 5 с экраном на с. 7. В примере для жёсткой опоры группы G2 значение 3,80 мм/с лежит между 2,8 и 4,5 мм/с. Так получена зона C. Для проверки гармоник нужна частота вращения.
-2. **Руководителю смены** — на с. 5–7 [PDF Agent](https://raw.githubusercontent.com/veless222/nordicore-agent-case/main/docs/case-study.pdf) найдите запрос, решение мастера и запись в журнале. Проверьте, на каком этапе разрешена публикация.
-3. **Редактору** — в [материалах Language Lab](https://github.com/veless222/language-lab-case/blob/main/docs/screens/word.png) найдите метку `bukvitsa_interpretive`. В [карточке источника](https://github.com/veless222/language-lab-case/blob/main/docs/kolovrat.md) сравните категорию `modern_myth` и статус проверки `draft`.
-4. **Разработчику** — откройте [тесты моста](https://github.com/veless222/grok-deepseek-bridge/blob/main/tests/test_grok_deepseek_agent.py). По ним можно изучить ограничения на изменение файлов до настройки рабочего процесса GitHub Actions.
+1. **Диагносту** — в [PDF Vibro](https://raw.githubusercontent.com/nordicore/vibro-diagnostics-case/main/docs/case-study.pdf) сопоставьте таблицу на с. 5 с экраном на с. 7. В примере для жёсткой опоры группы G2 значение 3,80 мм/с лежит между 2,8 и 4,5 мм/с. Так получена зона C. Для проверки гармоник нужна частота вращения.
+2. **Руководителю смены** — на с. 5–7 [PDF Agent](https://raw.githubusercontent.com/nordicore/nordicore-agent-case/main/docs/case-study.pdf) найдите запрос, решение мастера и запись в журнале. Проверьте, на каком этапе разрешена публикация.
+3. **Редактору** — в [материалах Language Lab](https://github.com/nordicore/language-lab-case/blob/main/docs/screens/word.png) найдите метку `bukvitsa_interpretive`. В [карточке источника](https://github.com/nordicore/language-lab-case/blob/main/docs/kolovrat.md) сравните категорию `modern_myth` и статус проверки `draft`.
+4. **Разработчику** — откройте [тесты моста](https://github.com/nordicore/grok-deepseek-bridge/blob/main/tests/test_grok_deepseek_agent.py). По ним можно изучить ограничения на изменение файлов до настройки рабочего процесса GitHub Actions.
 
 ## Быстрая проверка карты
 
@@ -45,7 +45,7 @@ python3 - <<'PY'
 from pathlib import Path
 text = Path("README.md").read_text(encoding="utf-8")
 for project in ("nordicore-agent-case", "vibro-diagnostics-case", "language-lab-case", "grok-deepseek-bridge"):
-    if f"https://github.com/veless222/{project})" not in text:
+    if f"https://github.com/nordicore/{project})" not in text:
         raise SystemExit(f"Нет ссылки на {project}")
 print("Все четыре ссылки есть в README")
 PY
@@ -78,4 +78,4 @@ PY
 
 Варианты сборки, рабочие копии, шаблоны и сторонние форки отдельно в портфолио не учитываются. Исследовательские примеры и демонстрационные измерения не подтверждают результат на конкретном предприятии. В промышленных кейсах решение остаётся за человеком, команд оборудованию из этих материалов отправить нельзя.
 
-У этого репозитория есть [лицензия MIT](LICENSE). Условия использования связанных материалов указаны в каждом проекте отдельно. По вопросам о карте — [профиль на GitHub](https://github.com/veless222).
+У этого репозитория есть [лицензия MIT](LICENSE). Условия использования связанных материалов указаны в каждом проекте отдельно. По вопросам о карте — [профиль на GitHub](https://github.com/nordicore).
